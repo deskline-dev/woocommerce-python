@@ -4,7 +4,7 @@
 
 [Website](https://deskline.dev) - [Docs](https://deskline.dev/docs) - [API reference](api.md)
 
-Deskline gives your application live access to WooCommerce, a ecommerce
+Deskline gives your application live access to WooCommerce, an ecommerce
 service, through one API. Records are read and written against the
 connected WooCommerce account as it changes. There is no synced copy and
 no cache layer between you and WooCommerce: a list call returns what the
