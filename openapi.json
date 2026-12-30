@@ -1,0 +1,218 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Deskline WooCommerce API",
+  "version": "0.1.0",
+  "description": "How the Deskline API exposes WooCommerce (ecommerce). Every WooCommerce call goes through Deskline unified dispatch: POST /v1/platform/dispatch with serviceId, category, resource, and operation. This document covers only the operations this client uses for this connector. The full Deskline API document is at https://deskline.dev/openapi.json and the live connector coverage list is at GET /v1/platform/coverage."
+ },
+ "servers": [
+  {
+   "url": "https://deskline.dev"
+  }
+ ],
+ "paths": {
+  "/v1/platform/dispatch": {
+   "post": {
+    "summary": "Unified dispatch for WooCommerce",
+    "description": "One endpoint for every resource operation. The body names the connector (serviceId), its category, the resource, and the operation. List responses carry data plus pagination with nextCursor and hasMore.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "serviceId",
+         "resource",
+         "operation"
+        ],
+        "properties": {
+         "serviceId": {
+          "type": "string",
+          "const": "woocommerce"
+         },
+         "category": {
+          "type": "string",
+          "const": "ecommerce"
+         },
+         "resource": {
+          "type": "string",
+          "enum": [
+           "customers",
+           "listing",
+           "orders",
+           "products",
+           "settings",
+           "stores"
+          ]
+         },
+         "operation": {
+          "type": "string",
+          "enum": [
+           "batch",
+           "create",
+           "delete",
+           "get",
+           "list",
+           "update",
+           "void"
+          ]
+         },
+         "consumerId": {
+          "type": "string"
+         },
+         "companyId": {
+          "type": "string"
+         },
+         "record": {
+          "type": "object"
+         },
+         "id": {
+          "type": "string"
+         },
+         "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+         },
+         "cursor": {
+          "type": "string"
+         },
+         "scopes": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Dispatch result with data."
+     },
+     "400": {
+      "description": "Unknown resource, operation, or category mismatch."
+     },
+     "403": {
+      "description": "Missing scope for the operation."
+     },
+     "404": {
+      "description": "Connector not in the Deskline catalog."
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/v1/platform/coverage": {
+   "get": {
+    "summary": "Live connector coverage list",
+    "responses": {
+     "200": {
+      "description": "Every catalog connector with resources and operations."
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/v1/end-users": {
+   "get": {
+    "summary": "List end users",
+    "responses": {
+     "200": {
+      "description": "End users."
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   },
+   "post": {
+    "summary": "Create an end user",
+    "responses": {
+     "200": {
+      "description": "The end user."
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/v1/auth-sessions": {
+   "post": {
+    "summary": "Create a hosted connect session",
+    "responses": {
+     "200": {
+      "description": "Session with a hosted connect URL."
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/v1/webhook-endpoints": {
+   "get": {
+    "summary": "List webhook endpoints",
+    "responses": {
+     "200": {
+      "description": "Webhook endpoints."
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   },
+   "post": {
+    "summary": "Create a webhook endpoint",
+    "responses": {
+     "200": {
+      "description": "The webhook endpoint."
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/health": {
+   "get": {
+    "summary": "Service health",
+    "responses": {
+     "200": {
+      "description": "Health status."
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "bearerAuth": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deskline-woocommerce"
+version = "0.1.0"
+description = "Python client for the Deskline WooCommerce API: live WooCommerce records through unified dispatch, hosted connect, and webhooks."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Deskline LLC", email = "aidansowa@deskline.dev" },
+]
+keywords = ["woocommerce", "woocommerce-api", "ecommerce", "api", "sdk", "mcp", "deskline", "python"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://deskline.dev"
+Documentation = "https://deskline.dev/docs"
+Repository = "https://github.com/deskline-dev/woocommerce-python"
+Issues = "https://github.com/deskline-dev/woocommerce-python/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+deskline_woocommerce = ["py.typed"]
